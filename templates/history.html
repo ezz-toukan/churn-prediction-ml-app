@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Prediction History</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #0d0d0d;
+        color: #f1f1f1;
+        margin: 0;
+        padding: 20px;
+      }
+      .container {
+        max-width: 1000px;
+        margin: auto;
+        background-color: #1a1a1a;
+        padding: 25px;
+        border-radius: 12px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.7);
+        border: 1px solid #333;
+      }
+      h1 {
+        text-align: center;
+        color: #ffffff;
+      }
+      .nav {
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      .nav a {
+        color: #4da6ff;
+        text-decoration: none;
+        font-weight: bold;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+      }
+      th,
+      td {
+        border: 1px solid #333;
+        padding: 10px;
+        text-align: center;
+      }
+      th {
+        background-color: #262626;
+        color: #ffffff;
+      }
+      tr:nth-child(even) {
+        background-color: #202020;
+      }
+      .high {
+        color: #ff8a93;
+        font-weight: bold;
+      }
+      .low {
+        color: #7ee29a;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>Prediction History</h1>
+      <div class="nav">
+        <a href="/">← Back to Prediction Form</a>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Customer ID</th>
+            <th>Tenure (Months)</th>
+            <th>Monthly Charges</th>
+            <th>Contract</th>
+            <th>Internet Service</th>
+            <th>Probability</th>
+            <th>Result</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in predictions %}
+          <tr>
+            <td>{{ row.id }}</td>
+            <td>{{ row.customer_id }}</td>
+            <td>{{ row.tenure }}</td>
+            <td>{{ row.monthly_charges }}</td>
+            <td>{{ row.contract }}</td>
+            <td>{{ row.internet_service }}</td>
+            <td>{{ (row.churn_probability * 100)|round(1) }}%</td>
+            <td class="{{ 'high' if row.prediction == 1 else 'low' }}">
+              {{ 'Likely to Churn' if row.prediction == 1 else 'Likely to Stay'
+              }}
+            </td>
+            <td>{{ row.created_at }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="9">No predictions saved yet.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </body>
+</html>
